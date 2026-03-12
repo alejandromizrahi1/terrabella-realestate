@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terrabella | Luxury Real Estate — Miami, FL</title>
+  <meta name="description" content="Terrabella boutique real estate — Miami's most trusted luxury property experts. Get your free home valuation today." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Josefin+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold: #C9A96E;
+      --gold-light: #E8C98A;
+      --dark: #0F0F0F;
+      --dark2: #1A1A1A;
+      --cream: #FAF7F2;
+      --warm: #F5EFE6;
+      --text: #2C2C2C;
+      --muted: #7A7A7A;
+      --border: rgba(201,169,110,0.2);
+      --border-hover: rgba(201,169,110,0.5);
+      --white: #ffffff;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--cream); color: var(--text); font-family: 'Josefin Sans', sans-serif; overflow-x: hidden; }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius:3px; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.5rem 5%;
+      background: transparent;
+      transition: all 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(15,15,15,0.96);
+      backdrop-filter: blur(20px);
+      padding: 1rem 5%;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem; font-weight: 600;
+      color: var(--white); letter-spacing: 0.15em;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: transparent !important;
+      border: 1px solid var(--gold) !important;
+      color: var(--gold) !important;
+      padding: 0.5rem 1.3rem; border-radius: 0 !important;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.75rem !important; letter-spacing: 0.12em !important;
+      text-transform: uppercase !important;
+      transition: all 0.3s !important;
+    }
+    .nav-cta:hover { background: var(--gold) !important; color: var(--dark) !important; }
+
+    /* HAMBURGER */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--white); transition: all 0.3s; }
+    .mobile-menu {
+      display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 999;
+      background: var(--dark); flex-direction: column; align-items: center; justify-content: center; gap: 2rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { color: var(--white); text-decoration: none; font-size: 1.4rem; font-family: 'Cinzel', serif; letter-spacing: 0.1em; }
+    .mobile-close { position: absolute; top: 2rem; right: 2rem; background: none; border: none; color: var(--gold); font-size: 1.5rem; cursor: pointer; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; position: relative; display: flex; align-items: center;
+      justify-content: center; text-align: center; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('hero.jpg') center/cover no-repeat;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.7) 100%);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 900px; padding: 2rem; }
+    .hero-eyebrow {
+      display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--gold); padding-bottom: 0.5rem;
+    }
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.5rem, 7vw, 6rem);
+      font-weight: 600; color: var(--white);
+      line-height: 1.1; letter-spacing: 0.02em;
+      margin-bottom: 1.5rem;
+    }
+    .hero p {
+      font-size: 1rem; color: rgba(255,255,255,0.8);
+      max-width: 560px; margin: 0 auto 2.5rem;
+      line-height: 1.9; letter-spacing: 0.03em; font-weight: 300;
+    }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-gold {
+      background: var(--gold); color: var(--dark);
+      padding: 0.9rem 2.2rem; border: none;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+      text-decoration: none; cursor: pointer; transition: all 0.3s;
+    }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      padding: 0.9rem 2.2rem; border: 1px solid rgba(255,255,255,0.5);
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+      text-decoration: none; cursor: pointer; transition: all 0.3s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* SCROLL INDICATOR */
+    .scroll-indicator {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: rgba(255,255,255,0.5); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+      animation: scrollBounce 2s ease-in-out infinite;
+    }
+    .scroll-indicator svg { width: 20px; height: 20px; }
+    @keyframes scrollBounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+    /* STATS */
+    .stats-bar {
+      background: var(--dark); padding: 2.5rem 5%;
+      display: flex; justify-content: center; gap: 5rem; flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Cinzel', serif; font-size: 2rem; font-weight: 600;
+      color: var(--gold); letter-spacing: 0.05em;
+    }
+    .stat-label { font-size: 0.7rem; color: rgba(255,255,255,0.45); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 0.3rem; }
+
+    /* SECTIONS */
+    section { padding: 7rem 5%; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-eyebrow { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; display: block; }
+    .section-title { font-family: 'Cinzel', serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 600; color: var(--dark); line-height: 1.2; margin-bottom: 1rem; }
+    .section-title.light { color: var(--white); }
+    .section-desc { color: var(--muted); font-size: 0.95rem; max-width: 540px; line-height: 1.9; font-weight: 300; }
+
+    /* ABOUT / AGENT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about-img-wrap { position: relative; }
+    .about-img {
+      width: 100%; aspect-ratio: 3/4; object-fit: cover;
+      background: linear-gradient(135deg, #C9A96E22, #1A1A1A);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .about-img-placeholder {
+      width: 100%; aspect-ratio: 3/4;
+      background: linear-gradient(160deg, var(--dark2), #2D2D2D);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 1rem;
+    }
+    .about-img-placeholder svg { width: 80px; height: 80px; color: var(--gold); opacity: 0.4; }
+    .about-img-placeholder p { color: rgba(255,255,255,0.3); font-size: 0.8rem; letter-spacing: 0.1em; }
+    .about-gold-accent {
+      position: absolute; bottom: -1.5rem; right: -1.5rem;
+      width: 60%; height: 60%;
+      border: 1px solid var(--gold); opacity: 0.3; pointer-events: none;
+    }
+    .credential-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+    .credential { background: var(--warm); border: 1px solid var(--border); padding: 0.35rem 0.9rem; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .fact-list { list-style: none; display: flex; flex-direction: column; gap: 0.9rem; margin-top: 1.5rem; }
+    .fact-list li { display: flex; align-items: flex-start; gap: 0.8rem; font-size: 0.88rem; color: var(--muted); font-weight: 300; line-height: 1.7; }
+    .fact-list li::before { content: '—'; color: var(--gold); font-weight: 700; flex-shrink: 0; }
+
+    /* VALUATION / LEAD GEN */
+    #valuation { background: var(--dark); }
+    .valuation-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .valuation-copy .section-desc { color: rgba(255,255,255,0.5); }
+    .val-points { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; margin-top: 2rem; }
+    .val-points li { display: flex; align-items: center; gap: 0.8rem; font-size: 0.85rem; color: rgba(255,255,255,0.65); letter-spacing: 0.03em; }
+    .val-points li svg { width: 16px; height: 16px; color: var(--gold); flex-shrink: 0; }
+    .val-form { background: var(--cream); padding: 2.5rem; }
+    .val-form h3 { font-family: 'Cinzel', serif; font-size: 1.2rem; color: var(--dark); margin-bottom: 0.5rem; }
+    .val-form p { font-size: 0.8rem; color: var(--muted); margin-bottom: 1.5rem; font-weight: 300; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+    .form-group input, .form-group select {
+      width: 100%; background: var(--white); border: 1px solid #E0D8CE;
+      padding: 0.75rem 1rem; font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.88rem; color: var(--text); outline: none; transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus { border-color: var(--gold); }
+    .form-group select option { background: var(--white); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .val-form-success { display:none; text-align:center; padding:2rem 1rem; }
+    .val-form-success svg { width:48px; height:48px; color:var(--gold); margin:0 auto 1rem; display:block; }
+    .val-form-success h4 { font-family:'Cinzel',serif; color:var(--dark); margin-bottom:0.5rem; }
+    .val-form-success p { font-size:0.85rem; color:var(--muted); }
+
+    /* SERVICES */
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; margin-top: 3rem; }
+    .service-card {
+      background: var(--white); padding: 2.5rem 2rem;
+      border-bottom: 2px solid transparent; transition: all 0.3s; cursor: default;
+    }
+    .service-card:hover { border-bottom-color: var(--gold); background: var(--warm); }
+    .service-icon { width: 40px; height: 40px; color: var(--gold); margin-bottom: 1.2rem; }
+    .service-card h3 { font-family: 'Cinzel', serif; font-size: 1rem; color: var(--dark); margin-bottom: 0.6rem; letter-spacing: 0.05em; }
+    .service-card p { font-size: 0.84rem; color: var(--muted); line-height: 1.8; font-weight: 300; }
+
+    /* TESTIMONIALS */
+    #testimonials { background: var(--dark); }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+    .t-card {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      padding: 2rem; transition: all 0.3s;
+    }
+    .t-card:hover { border-color: var(--border-hover); background: rgba(255,255,255,0.07); }
+    .t-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 1rem; letter-spacing: 0.1em; }
+    .t-card blockquote { font-size: 0.88rem; color: rgba(255,255,255,0.65); line-height: 1.85; font-weight: 300; font-style: italic; margin-bottom: 1.2rem; }
+    .t-author { font-size: 0.72rem; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
+    .t-location { font-size: 0.7rem; color: rgba(255,255,255,0.3); margin-top: 0.2rem; letter-spacing: 0.05em; }
+
+    /* NEIGHBORHOODS */
+    .neighborhoods-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 1rem; margin-top: 3rem; }
+    .n-card {
+      background: var(--dark); aspect-ratio: 4/3;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 1.5rem; position: relative; overflow: hidden;
+      cursor: default; transition: all 0.4s;
+    }
+    .n-card-bg {
+      position: absolute; inset: 0;
+      transition: transform 0.4s;
+    }
+    .n-card:hover .n-card-bg { transform: scale(1.05); }
+    .n-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.1) 60%); }
+    .n-name { position: relative; z-index: 1; font-family: 'Cinzel', serif; font-size: 0.95rem; color: var(--white); letter-spacing: 0.08em; }
+    .n-count { position: relative; z-index: 1; font-size: 0.7rem; color: var(--gold); letter-spacing: 0.1em; margin-top: 0.2rem; }
+
+    /* CONTACT */
+    #contact { background: var(--warm); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
+    .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+    .c-item { display: flex; align-items: flex-start; gap: 1rem; }
+    .c-icon { width: 20px; height: 20px; color: var(--gold); flex-shrink: 0; margin-top: 2px; }
+    .c-item h4 { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem; }
+    .c-item p { font-size: 0.9rem; color: var(--text); font-weight: 300; }
+    .contact-form-box { background: var(--white); padding: 2.5rem; }
+    .contact-form-box h3 { font-family: 'Cinzel', serif; font-size: 1.2rem; color: var(--dark); margin-bottom: 1.5rem; }
+    .cf-group { margin-bottom: 1rem; }
+    .cf-group label { display: block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+    .cf-group input, .cf-group textarea, .cf-group select {
+      width: 100%; background: var(--cream); border: 1px solid #E0D8CE;
+      padding: 0.75rem 1rem; font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.88rem; color: var(--text); outline: none; transition: border-color 0.2s; resize: vertical;
+    }
+    .cf-group input:focus, .cf-group textarea:focus, .cf-group select:focus { border-color: var(--gold); }
+    .cf-group textarea { min-height: 100px; }
+    .cf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .cf-success { display:none; text-align:center; padding:1.5rem; }
+    .cf-success svg { width:40px;height:40px;color:var(--gold);margin:0 auto 0.75rem;display:block; }
+    .cf-success p { font-size:0.85rem;color:var(--muted); }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark); padding: 4rem 5% 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem; margin-bottom: 3rem; }
+    .footer-brand { display: flex; flex-direction: column; gap: 1rem; }
+    .footer-logo { font-family: 'Cinzel', serif; font-size: 1.2rem; color: var(--white); letter-spacing: 0.15em; }
+    .footer-logo span { color: var(--gold); }
+    .footer-brand p { font-size: 0.82rem; color: rgba(255,255,255,0.35); line-height: 1.8; font-weight: 300; max-width: 280px; }
+    .footer-col h4 { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-col ul a { font-size: 0.82rem; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; letter-spacing: 0.03em; }
+    .footer-col ul a:hover { color: var(--gold); }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.06); }
+    .footer-bottom p { font-size: 0.75rem; color: rgba(255,255,255,0.2); }
+    .footer-bottom-links { display: flex; gap: 1.5rem; }
+    .footer-bottom-links a { font-size: 0.72rem; color: rgba(255,255,255,0.2); text-decoration: none; transition: color 0.2s; }
+    .footer-bottom-links a:hover { color: var(--gold); }
+
+    /* SCROLL TOP */
+    .scroll-top {
+      position: fixed; bottom: 2rem; right: 2rem; width: 44px; height: 44px;
+      background: var(--gold); display: flex; align-items: center; justify-content: center;
+      cursor: pointer; opacity: 0; pointer-events: none; transition: all 0.3s; z-index: 500; border: none;
+    }
+    .scroll-top.visible { opacity: 1; pointer-events: all; }
+    .scroll-top svg { width: 18px; height: 18px; color: var(--dark); }
+
+    /* REVEAL ANIMATIONS */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)} }
+    .fade-up { animation: fadeUp 0.8s ease forwards; }
+    .d1{animation-delay:0.1s;opacity:0}.d2{animation-delay:0.25s;opacity:0}.d3{animation-delay:0.4s;opacity:0}.d4{animation-delay:0.55s;opacity:0}
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+      .about-grid,.valuation-wrap,.contact-grid{grid-template-columns:1fr;gap:3rem}
+      .services-grid,.testimonials-grid{grid-template-columns:1fr}
+      .footer-top{grid-template-columns:1fr;gap:2rem}
+    }
+    @media(max-width:640px){
+      .nav-links{display:none}
+      .hamburger{display:flex}
+      .form-grid,.cf-grid{grid-template-columns:1fr}
+      section{padding:5rem 5%}
+      .stats-bar{gap:2.5rem}
+      .neighborhoods-grid{grid-template-columns:1fr 1fr}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">TERRA<span>BELLA</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#neighborhoods">Areas</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#valuation" class="nav-cta">Free Valuation</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="closeMenu()">✕</button>
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#services" onclick="closeMenu()">Services</a>
+  <a href="#neighborhoods" onclick="closeMenu()">Areas</a>
+  <a href="#testimonials" onclick="closeMenu()">Reviews</a>
+  <a href="#valuation" onclick="closeMenu()">Free Valuation</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow fade-up">Terrabella · Boutique Real Estate · Miami, FL</div>
+    <h1 class="fade-up d1">Where Luxury<br/>Finds Its Home.</h1>
+    <p class="fade-up d2">Boutique service. Unmatched local expertise. Your trusted partner for buying, selling, and investing in South Florida's finest properties.</p>
+    <div class="hero-btns fade-up d3">
+      <a href="#valuation" class="btn-gold">Get Free Home Valuation</a>
+      <a href="#about" class="btn-outline">Meet Your Agent</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 9l-7 7-7-7"/></svg>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num" data-target="15">0</div><div class="stat-label">Years Experience</div></div>
+  <div class="stat"><div class="stat-num" data-target="200">0</div><div class="stat-label">Homes Sold</div></div>
+  <div class="stat"><div class="stat-num">$180M+</div><div class="stat-label">In Closed Transactions</div></div>
+  <div class="stat"><div class="stat-num">5.0★</div><div class="stat-label">Client Rating</div></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="about-img-wrap">
+          <div class="about-img-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8">
+              <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+            <p>Agent Photo</p>
+          </div>
+          <div class="about-gold-accent"></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <span class="section-eyebrow">Meet Your Agent</span>
+        <h2 class="section-title">Dedicated. Experienced.<br/>Results-Driven.</h2>
+        <p class="section-desc">With deep roots in South Florida's luxury market, I bring a personalized, boutique approach to every transaction — combining sharp market intelligence with white-glove service that big agencies simply can't match.</p>
+        <ul class="fact-list">
+          <li>Licensed Florida Realtor with 15+ years in Miami-Dade and Broward markets</li>
+          <li>Specialist in luxury single-family homes, waterfront estates, and high-rise condos</li>
+          <li>Bilingual service in English and Spanish — serving Miami's entire community</li>
+          <li>Terrabella boutique firm — every client receives direct, undivided attention</li>
+        </ul>
+        <div class="credential-row">
+          <span class="credential">Licensed Realtor® FL</span>
+          <span class="credential">Luxury Homes Certified</span>
+          <span class="credential">Bilingual EN/ES</span>
+          <span class="credential">Miami Association of Realtors</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUATION / LEAD GEN -->
+<section id="valuation">
+  <div class="container">
+    <div class="valuation-wrap">
+      <div class="valuation-copy reveal">
+        <span class="section-eyebrow">Free Market Analysis</span>
+        <h2 class="section-title light">What Is Your<br/>Home Worth Today?</h2>
+        <p class="section-desc">Miami's real estate market moves fast. Find out your home's current market value with a free, no-obligation Comparative Market Analysis — delivered within 24 hours.</p>
+        <ul class="val-points">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Personalized report based on your specific property
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Recent comparable sales in your neighborhood
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            No obligation — 100% free of charge
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Response within 24 hours guaranteed
+          </li>
+        </ul>
+      </div>
+      <div class="val-form reveal">
+        <div id="valFormContent">
+          <h3>Request Your Free Valuation</h3>
+          <p>Fill out below and we'll reach out within 24 hours with your personalized report.</p>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" id="valFirst" placeholder="Maria" />
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" id="valLast" placeholder="Gonzalez" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Property Address</label>
+            <input type="text" id="valAddress" placeholder="123 Brickell Ave, Miami, FL" />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="valPhone" placeholder="(305) 555-0100" />
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="valEmail" placeholder="you@email.com" />
+          </div>
+          <div class="form-group">
+            <label>Are You Thinking of Selling?</label>
+            <select id="valIntent">
+              <option value="">Select timeline...</option>
+              <option>Within 3 months</option>
+              <option>3–6 months</option>
+              <option>6–12 months</option>
+              <option>Just curious about value</option>
+            </select>
+          </div>
+          <button onclick="submitValuation()" class="btn-gold" style="width:100%;text-align:center">Get My Free Valuation</button>
+        </div>
+        <div class="val-form-success" id="valSuccess">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg>
+          <h4>You're All Set!</h4>
+          <p>Thank you — you'll receive your personalized home valuation report within 24 hours. We look forward to connecting with you.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto 1rem">
+      <span class="section-eyebrow">What I Do</span>
+      <h2 class="section-title">Full-Service Real Estate,<br/>The Boutique Way.</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        <h3>Seller Representation</h3>
+        <p>Strategic pricing, luxury marketing, professional photography, and negotiation expertise that consistently sells homes above asking price.</p>
+      </div>
+      <div class="service-card reveal">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <h3>Buyer Representation</h3>
+        <p>Access to pre-market and off-market listings, expert neighborhood guidance, and fierce advocacy to secure the right home at the right price.</p>
+      </div>
+      <div class="service-card reveal">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+        </svg>
+        <h3>Investment Consulting</h3>
+        <p>Identifying high-return rental properties, condo-hotel opportunities, and under-market-value finds across Miami-Dade and Broward.</p>
+      </div>
+      <div class="service-card reveal">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+        </svg>
+        <h3>Luxury Marketing</h3>
+        <p>Cinematic video tours, MLS placement, social media campaigns, and targeted outreach to qualified buyers locally and internationally.</p>
+      </div>
+      <div class="service-card reveal">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+        <h3>Neighborhood Expertise</h3>
+        <p>Coral Gables, Coconut Grove, Brickell, Key Biscayne, Pinecrest, South Miami — hyperlocal knowledge built over 15 years.</p>
+      </div>
+      <div class="service-card reveal">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+        </svg>
+        <h3>Relocation Services</h3>
+        <p>Seamless relocation packages for families and executives moving to South Florida — school districts, lifestyle matching, and community introductions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEIGHBORHOODS -->
+<section id="neighborhoods" style="background:var(--warm);padding-top:7rem;padding-bottom:7rem">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:0.5rem">
+      <span class="section-eyebrow">Areas We Serve</span>
+      <h2 class="section-title">South Florida's<br/>Most Sought-After Neighborhoods.</h2>
+    </div>
+    <div class="neighborhoods-grid">
+      <div class="n-card reveal">
+        <div class="n-card-bg" style="background:linear-gradient(135deg,#1a3a2a,#2d6a4f)"></div>
+        <div class="n-overlay"></div>
+        <div class="n-name">Coral Gables</div>
+        <div class="n-count">Luxury Estates</div>
+      </div>
+      <div class="n-card reveal">
+        <div class="n-card-bg" style="background:linear-gradient(135deg,#1a2a3a,#2d4a6a)"></div>
+        <div class="n-overlay"></div>
+        <div class="n-name">Coconut Grove</div>
+        <div class="n-count">Waterfront Homes</div>
+      </div>
+      <div class="n-card reveal">
+        <div class="n-card-bg" style="background:linear-gradient(135deg,#2a1a1a,#6a2d2d)"></div>
+        <div class="n-overlay"></div>
+        <div class="n-name">Brickell</div>
+        <div class="n-count">Luxury Condos</div>
+      </div>
+      <div class="n-card reveal">
+        <div class="n-card-bg" style="background:linear-gradient(135deg,#1a2a1a,#4a6a2d)"></div>
+        <div class="n-overlay"></div>
+        <div class="n-name">Key Biscayne</div>
+        <div class="n-count">Island Living</div>
+      </div>
+      <div class="n-card reveal">
+        <div class="n-card-bg" style="background:linear-gradient(135deg,#2a2a1a,#6a5a2d)"></div>
+        <div class="n-overlay"></div>
+        <div class="n-name">Pinecrest</div>
+        <div class="n-count">Family Estates</div>
+      </div>
+      <div class="n-card reveal">
+        <div class="n-card-bg" style="background:linear-gradient(135deg,#1a1a2a,#2d2d6a)"></div>
+        <div class="n-overlay"></div>
+        <div class="n-name">South Miami</div>
+        <div class="n-count">Urban Living</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:0.5rem">
+      <span class="section-eyebrow">Client Stories</span>
+      <h2 class="section-title light">What Our Clients Say.</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="t-card reveal">
+        <div class="t-stars">★★★★★</div>
+        <blockquote>"She sold our Coral Gables home in 11 days — $47,000 above our asking price. The marketing was absolutely stunning. I've never worked with an agent who cared this much about getting every detail right."</blockquote>
+        <div class="t-author">Roberto & Ana Fernandez</div>
+        <div class="t-location">Coral Gables, FL — Sold $1.4M</div>
+      </div>
+      <div class="t-card reveal">
+        <div class="t-stars">★★★★★</div>
+        <blockquote>"As a first-time buyer, I was nervous. She walked us through every single step, found us an off-market property in Coconut Grove, and negotiated $60K off the list price. We couldn't be happier."</blockquote>
+        <div class="t-author">Marcus & Diane Thompson</div>
+        <div class="t-location">Coconut Grove, FL — Purchased $890K</div>
+      </div>
+      <div class="t-card reveal">
+        <div class="t-stars">★★★★★</div>
+        <blockquote>"Relocating from New York, I needed someone who truly knows Miami. She matched us with the perfect neighborhood, the perfect school district, and the perfect home — all within 3 weeks. Incredible."</blockquote>
+        <div class="t-author">Jennifer & Carlos Morales</div>
+        <div class="t-location">Pinecrest, FL — Purchased $1.1M</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal">
+        <span class="section-eyebrow">Get In Touch</span>
+        <h2 class="section-title">Let's Talk About<br/>Your Real Estate Goals.</h2>
+        <p class="section-desc" style="margin-bottom:2.5rem">Whether you're ready to sell, looking to buy, or just want expert advice on the market — I'm here to help. No pressure, no obligation.</p>
+        <div class="contact-info">
+          <div class="c-item">
+            <svg class="c-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.27 9a19.79 19.79 0 01-3.07-8.67A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.16 6.16l1.28-1.28a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+            </svg>
+            <div><h4>Phone</h4><p>(305) 555-0100</p></div>
+          </div>
+          <div class="c-item">
+            <svg class="c-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+            </svg>
+            <div><h4>Email</h4><p>info@terrabella.com</p></div>
+          </div>
+          <div class="c-item">
+            <svg class="c-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+            <div><h4>Office</h4><p>Terrabella Real Estate<br/>Coral Gables, Miami, FL 33146</p></div>
+          </div>
+          <div class="c-item">
+            <svg class="c-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <div><h4>Hours</h4><p>Mon–Sat: 9AM – 7PM<br/>Sunday: By appointment</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form-box reveal">
+        <div id="cfContent">
+          <h3>Send a Message</h3>
+          <div class="cf-grid">
+            <div class="cf-group"><label>First Name</label><input type="text" id="cfFirst" placeholder="Maria" /></div>
+            <div class="cf-group"><label>Last Name</label><input type="text" id="cfLast" placeholder="Garcia" /></div>
+          </div>
+          <div class="cf-group"><label>Email</label><input type="email" id="cfEmail" placeholder="you@email.com" /></div>
+          <div class="cf-group"><label>Phone</label><input type="tel" id="cfPhone" placeholder="(305) 555-0100" /></div>
+          <div class="cf-group">
+            <label>I'm Looking To</label>
+            <select id="cfIntent">
+              <option value="">Select one...</option>
+              <option>Sell my home</option>
+              <option>Buy a home</option>
+              <option>Both buy and sell</option>
+              <option>Invest in real estate</option>
+              <option>Get a free home valuation</option>
+              <option>Just have a question</option>
+            </select>
+          </div>
+          <div class="cf-group"><label>Message (optional)</label><textarea id="cfMessage" placeholder="Tell me a bit about what you're looking for..."></textarea></div>
+          <button onclick="submitContact()" class="btn-gold" style="width:100%;text-align:center">Send Message</button>
+        </div>
+        <div class="cf-success" id="cfSuccess">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg>
+          <p>Thank you! I'll be in touch within a few hours.
+          <br/><br/>In the meantime, feel free to call or text:<br/><strong>(305) 555-0100</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top container">
+    <div class="footer-brand">
+      <div class="footer-logo">TERRA<span>BELLA</span></div>
+      <p>Boutique luxury real estate services across Miami-Dade and Broward County. Personalized attention. Proven results. Your home deserves more than a big agency.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#neighborhoods">Neighborhoods</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#valuation">Free Valuation</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Areas Served</h4>
+      <ul>
+        <li><a href="#neighborhoods">Coral Gables</a></li>
+        <li><a href="#neighborhoods">Coconut Grove</a></li>
+        <li><a href="#neighborhoods">Brickell</a></li>
+        <li><a href="#neighborhoods">Key Biscayne</a></li>
+        <li><a href="#neighborhoods">Pinecrest</a></li>
+        <li><a href="#neighborhoods">South Miami</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom container">
+    <p>© 2026 Terrabella Real Estate · Miami, FL · All Rights Reserved</p>
+    <div class="footer-bottom-links">
+      <a href="#about">Privacy Policy</a>
+      <a href="#about">Terms of Use</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<!-- SCROLL TOP -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script>
+  // EMBED HERO IMAGE
+  (function() {
+    const bg = document.getElementById('heroBg');
+    if (bg) {
+      fetch('hero.jpg').then(r => {
+        if(r.ok) bg.style.backgroundImage="url('hero.jpg')";
+      }).catch(()=>{
+        bg.style.background='linear-gradient(160deg,#0F1923 0%,#1A2B1A 50%,#1A1A0F 100%)';
+      });
+    }
+  })();
+
+  // NAV
+  const nav = document.getElementById('navbar');
+  const scrollTopBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 80);
+    scrollTopBtn.classList.toggle('visible', window.scrollY > 500);
+  });
+
+  // MOBILE MENU
+  function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+  function closeMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+  // SCROLL REVEAL
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // COUNTER ANIMATION
+  const counters = document.querySelectorAll('[data-target]');
+  const cObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        const t = +e.target.dataset.target;
+        let c = 0; const step = Math.ceil(t/40);
+        const timer = setInterval(() => {
+          c = Math.min(c+step, t);
+          e.target.textContent = c + '+';
+          if(c>=t) clearInterval(timer);
+        }, 50);
+        cObserver.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.5});
+  counters.forEach(c => cObserver.observe(c));
+
+  // FORMS
+  function submitValuation() {
+    const first = document.getElementById('valFirst').value.trim();
+    const addr = document.getElementById('valAddress').value.trim();
+    const email = document.getElementById('valEmail').value.trim();
+    if(!first || !addr || !email) { alert('Please fill in your name, address, and email to continue.'); return; }
+    document.getElementById('valFormContent').style.display='none';
+    document.getElementById('valSuccess').style.display='block';
+  }
+
+  function submitContact() {
+    const first = document.getElementById('cfFirst').value.trim();
+    const email = document.getElementById('cfEmail').value.trim();
+    if(!first || !email) { alert('Please fill in your name and email.'); return; }
+    document.getElementById('cfContent').style.display='none';
+    document.getElementById('cfSuccess').style.display='block';
+  }
+</script>
+</body>
+</html>
